@@ -1,3 +1,15 @@
+// Intuitive versioning: versionCode is simply the number of commits on the
+// current branch (1, 2, 3, …) — small, monotonically increasing, and every
+// build of the same source carries the same code. Falls back to 1 when git
+// history is unavailable (e.g. building from a source tarball).
+val commitCount: Int = try {
+    providers.exec {
+        commandLine("git", "rev-list", "--count", "HEAD")
+    }.standardOutput.asText.get().trim().toIntOrNull() ?: 1
+} catch (_: Exception) {
+    1
+}
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -13,9 +25,8 @@ android {
         applicationId = "com.danimorph.backupsweeper.kotlin"
         minSdk = 24
         targetSdk = 36
-        // Auto-increments per build (changes every minute) so each install is
-        // trackable in the system's app info ("1.3.3 (N)").
-        versionCode = (System.currentTimeMillis() / 60_000L).toInt()
+        // Shown by the system as "1.3.3 (6)", "1.3.3 (7)", … — one step per commit.
+        versionCode = commitCount
         versionName = "1.3.3"
     }
 
