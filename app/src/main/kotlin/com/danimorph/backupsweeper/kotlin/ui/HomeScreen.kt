@@ -57,6 +57,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableIntState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -87,7 +88,11 @@ private data class SweepSummary(val lines: List<String>, val totalDeleted: Int)
 /** Rules tab: rule list, sweep-all, access banner, empty state. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen(navigator: AppNavigator, onHistoryChanged: () -> Unit) {
+fun HomeScreen(
+    navigator: AppNavigator,
+    onHistoryChanged: () -> Unit,
+    rulesVersion: MutableIntState,
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
@@ -101,7 +106,10 @@ fun HomeScreen(navigator: AppNavigator, onHistoryChanged: () -> Unit) {
     var hasAccess by remember { mutableStateOf(true) }
     var lastUsedFolder by remember { mutableStateOf<String?>(null) }
 
-    LaunchedEffect(Unit) {
+    // Reloads on first composition and whenever something outside this screen
+    // changes the stored rules (e.g. Settings → Import configuration) — bump
+    // rulesVersion to trigger an instant refresh.
+    LaunchedEffect(rulesVersion.intValue) {
         val (loaded, last) = withContext(Dispatchers.IO) {
             store.load() to store.loadLastFolder()
         }
@@ -250,7 +258,12 @@ fun HomeScreen(navigator: AppNavigator, onHistoryChanged: () -> Unit) {
                         )
                     }
                     IconButton(onClick = {
-                        navigator.push { SettingsScreen(onClose = { navigator.pop() }) }
+                        navigator.push {
+                            SettingsScreen(
+                                onClose = { navigator.pop() },
+                                onRulesChanged = { rulesVersion.intValue++ },
+                            )
+                        }
                     }) {
                         Icon(Icons.Outlined.Settings, contentDescription = "Settings")
                     }

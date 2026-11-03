@@ -60,6 +60,7 @@ class AppNavigator {
 fun BackupSweeperApp() {
     val navigator = remember { AppNavigator() }
     val historyVersion = remember { mutableIntStateOf(0) }
+    val rulesVersion = remember { mutableIntStateOf(0) }
 
     // Pushed screens pop on system back; with an empty stack the activity
     // finishes (same as Flutter's default route behavior).
@@ -67,7 +68,7 @@ fun BackupSweeperApp() {
 
     BackupSweeperTheme {
         Box(modifier = Modifier.fillMaxSize()) {
-            RootScreen(historyVersion = historyVersion, navigator = navigator)
+            RootScreen(historyVersion = historyVersion, rulesVersion = rulesVersion, navigator = navigator)
             navigator.stack.forEachIndexed { index, content ->
                 key(index) {
                     KeepAlive(visible = index == navigator.stack.lastIndex) {
@@ -81,7 +82,11 @@ fun BackupSweeperApp() {
 
 /** Root shell with bottom navigation between the Rules and History tabs. */
 @Composable
-private fun RootScreen(historyVersion: MutableIntState, navigator: AppNavigator) {
+private fun RootScreen(
+    historyVersion: MutableIntState,
+    rulesVersion: MutableIntState,
+    navigator: AppNavigator,
+) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
 
     Scaffold(
@@ -125,6 +130,7 @@ private fun RootScreen(historyVersion: MutableIntState, navigator: AppNavigator)
                 HomeScreen(
                     navigator = navigator,
                     onHistoryChanged = { historyVersion.intValue++ },
+                    rulesVersion = rulesVersion,
                 )
             }
             KeepAlive(visible = tab == 1) {

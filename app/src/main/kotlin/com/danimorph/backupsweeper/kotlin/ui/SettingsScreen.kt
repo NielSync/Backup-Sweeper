@@ -84,7 +84,7 @@ import java.time.LocalDateTime
 /** Settings: storage-access status and configuration backup/restore points. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(onClose: () -> Unit) {
+fun SettingsScreen(onClose: () -> Unit, onRulesChanged: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
@@ -247,6 +247,8 @@ fun SettingsScreen(onClose: () -> Unit) {
                     parseConfigImport(text)
                 }
                 withContext(Dispatchers.IO) { store.save(rules) }
+                // Notify the Rules tab so it refreshes instantly.
+                onRulesChanged()
                 importing = false
                 if (rules.isEmpty()) {
                     snackbar.showSnackbar("Nothing to import — the file contains no rules.")
