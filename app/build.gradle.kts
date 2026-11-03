@@ -35,9 +35,21 @@ android {
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             // Sign release with the debug key so updates install over the
-            // existing debug-signed app without losing data (mirrors the
-            // Flutter original's signing approach).
+            // existing app without losing data (mirrors the Flutter
+            // original's signing approach). On CI the keystore file is
+            // pinned via DEBUG_KEYSTORE_PATH (restored from a secret) —
+            // without the pin, runner-generated keystores make every CI
+            // build a different signature.
             signingConfig = signingConfigs.getByName("debug")
+        }
+    }
+
+    signingConfigs {
+        getByName("debug") {
+            val ciKeystore = System.getenv("DEBUG_KEYSTORE_PATH")
+            if (ciKeystore != null && java.io.File(ciKeystore).exists()) {
+                storeFile = java.io.File(ciKeystore)
+            }
         }
     }
 
