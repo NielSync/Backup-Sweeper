@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#006A60</color>
+    <!-- Pre-Android-12 splash background; on 12+ the dynamic (Material You)
+         system palette is used instead — see values-v31/styles.xml. -->
+    <color name="splash_background">#006A60</color>
+</resources>

@@ -1,0 +1,21 @@
+# Gradle
+.gradle/
+build/
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Machine-local SDK paths (CI and other machines generate their own)
+local.properties
+
+# Kotlin
+.kotlin/
+
+# OS noise
+.DS_Store
