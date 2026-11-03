@@ -1,3 +1,5 @@
+import java.io.File
+
 // Intuitive versioning: versionCode is simply the number of commits on the
 // current branch (1, 2, 3, …) — small, monotonically increasing, and every
 // build of the same source carries the same code. Falls back to 1 when git
@@ -9,8 +11,6 @@ val commitCount: Int = try {
 } catch (_: Exception) {
     1
 }
-
-import java.io.File
 
 plugins {
     id("com.android.application")
