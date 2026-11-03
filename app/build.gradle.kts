@@ -49,8 +49,8 @@ android {
     signingConfigs {
         getByName("debug") {
             val ciKeystore = System.getenv("DEBUG_KEYSTORE_PATH")
-            if (ciKeystore != null && java.io.File(ciKeystore).exists()) {
-                storeFile = java.io.File(ciKeystore)
+            if (ciKeystore != null && File(ciKeystore).exists()) {
+                storeFile = File(ciKeystore)
             }
         }
     }
