@@ -4,6 +4,7 @@ import com.danimorph.backupsweeper.kotlin.R
 import com.danimorph.backupsweeper.kotlin.kAppPackage
 import com.danimorph.backupsweeper.kotlin.kAppName
 import com.danimorph.backupsweeper.kotlin.kAppVersion
+import com.danimorph.backupsweeper.kotlin.kRepoUrl
 
 import android.Manifest
 import android.content.Context
@@ -319,6 +320,20 @@ fun SettingsScreen(onClose: () -> Unit) {
                         style = MaterialTheme.typography.bodySmall.copy(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         ),
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        "Open source · Available on GitHub",
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            color = MaterialTheme.colorScheme.primary,
+                        ),
+                        modifier = Modifier.clickable {
+                            runCatching {
+                                context.startActivity(
+                                    Intent(Intent.ACTION_VIEW, Uri.parse(kRepoUrl)),
+                                )
+                            }
+                        },
                     )
                 }
                 Spacer(Modifier.height(24.dp))
