@@ -14,6 +14,10 @@ captures/
 # Machine-local SDK paths (CI and other machines generate their own)
 local.properties
 
+# Agent-local context files (never commit — see the project hygiene rules)
+HANDOFF.md
+AGENTS.md
+
 # Kotlin
 .kotlin/
 
