@@ -24,7 +24,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.danimorph.backupsweeper.kotlin"
+        applicationId = "com.nielsync.backupsweeper"
         minSdk = 24
         targetSdk = 36
         // Shown by the system as "1.3.3 (6)", "1.3.3 (7)", … — one step per commit.
