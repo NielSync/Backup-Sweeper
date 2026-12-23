@@ -37,6 +37,7 @@ jobs:
           cache: gradle
 
       - name: Resolve version and signing mode
+        id: version
         env:
           RELEASE_KEYSTORE_B64: ${{ secrets.RELEASE_KEYSTORE_B64 }}
           RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
