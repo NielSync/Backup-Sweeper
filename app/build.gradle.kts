@@ -34,7 +34,13 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // Smaller release APK: R8 minification strips unused code and
+            // shrinks what remains; resource shrinking drops unused
+            // resources as well. ProGuard rules keep reflection-based
+            // entry points (and kotlinx.serialization generated
+            // serializers) intact — versionName/applicationId unchanged.
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             // Sign release with the debug key so updates install over the
             // existing app without losing data (mirrors the Flutter
