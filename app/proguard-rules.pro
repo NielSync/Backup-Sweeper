@@ -5,18 +5,6 @@
 # kotlinx.serialization: keep generated serializers and their companions.
 -keepattributes Serializable, Signature, InnerClasses, EnclosingMethod
 -keep,includedescriptorclasses class org.jetbrains.kotlinx.serialization.** { *; }
--if @org.jetbrains.kotlinx.serialization.Serializable class *
--keepclassmembers class <1> {
-    kotlinx.serialization.KSerializer serializer(...);
-    kotlinx.serialization.KSerializer <2>(...);
-}
--if @org.jetbrains.kotlinx.serialization.Serializable class **$serializer
--keepclassmembers class <2> {
-    <3>;
-}
--keepclassmembers,allowobfuscation class * {
-    *** Companion;
-}
 -keepclassmembers class org.jetbrains.kotlinx.serialization.** {
     *** serializer(...);
 }
